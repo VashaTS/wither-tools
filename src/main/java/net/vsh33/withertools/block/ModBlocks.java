@@ -10,7 +10,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -28,7 +28,7 @@ public final class ModBlocks {
 					.mapColor(MapColor.COLOR_BLACK)
 					.strength(3.0F, 360000.0F)
 					.requiresCorrectToolForDrops()
-					.sound(SoundType.STONE)
+					.sound(BlockSoundSets.STONE)
 					.pushReaction(PushReaction.IMMOVEABLE),
 			true
 	);
@@ -43,7 +43,7 @@ public final class ModBlocks {
 					.mapColor(MapColor.COLOR_BLACK)
 					.strength(3.0F, 360000.0F)
 					.requiresCorrectToolForDrops()
-					.sound(SoundType.GLASS)
+					.sound(BlockSoundSets.GLASS)
 					.noOcclusion()
 					.isViewBlocking((state, level, pos, box) -> false)
 					.isSuffocating((state, level, pos) -> false)
