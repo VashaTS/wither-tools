@@ -2,5 +2,7 @@
   "item.withertools.obsidian_ball": "Obsidian Ball",
   "block.withertools.witherproof_block": "Witherproof Block",
   "block.withertools.witherproof_glass": "Witherproof Glass",
-  "itemgroup.withertools.withertools_group": "Wither Tools"
+  "itemgroup.withertools.withertools_group": "Wither Tools",
+  "modmenu.nameTranslation.withertools": "Wither Tools",
+  "modmenu.descriptionTranslation.withertools": "Adds craftable wither-proof blocks (and glass) to build a wither prison. Port of the 1.21.1 mod to Minecraft 26.3."
 }
