@@ -67,3 +67,29 @@ publishing {
 	repositories {
 	}
 }
+
+def langDir = layout.projectDirectory.dir("src/main/resources/assets/withertools/lang")
+
+tasks.register("checkLangKeys") {
+	group = "verification"
+	description = "Fails if zh_cn.json and en_us.json do not have identical translation keys."
+	def enFile = langDir.file("en_us.json")
+	def zhFile = langDir.file("zh_cn.json")
+	inputs.file(enFile)
+	inputs.file(zhFile)
+	doLast {
+		def slurper = new groovy.json.JsonSlurper()
+		def en = slurper.parse(enFile.asFile) as Map
+		def zh = slurper.parse(zhFile.asFile) as Map
+		def missingInZh = (en.keySet() - zh.keySet()).sort()
+		def extraInZh = (zh.keySet() - en.keySet()).sort()
+		if (!missingInZh.isEmpty() || !extraInZh.isEmpty()) {
+			throw new GradleException("Language key mismatch between en_us.json and zh_cn.json.\nMissing in zh_cn: ${missingInZh}\nExtra in zh_cn: ${extraInZh}")
+		}
+		logger.lifecycle("Language keys match: ${en.size()} keys in en_us.json and zh_cn.json")
+	}
+}
+
+tasks.named("check") {
+	dependsOn("checkLangKeys")
+}
