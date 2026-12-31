@@ -1,0 +1,8 @@
+{
+  "item.withertools.obsidian_ball": "Obsidiankugel",
+  "block.withertools.witherproof_block": "Witherfester Block",
+  "block.withertools.witherproof_glass": "Witherfestes Glas",
+  "itemgroup.withertools.withertools_group": "Wither-Werkzeug",
+  "modmenu.nameTranslation.withertools": "Wither-Werkzeug",
+  "modmenu.descriptionTranslation.withertools": "Fügt herstellbare witherfeste Blöcke (und Glas) hinzu, um ein Wither-Gefängnis zu bauen. Portierung der 1.21.1-Mod auf Minecraft 26.2."
+}
