@@ -12,6 +12,20 @@ Adds craftable blocks the Wither cannot destroy (initial explosion, blue skulls,
 | `withertools:witherproof_block` | Solid wither-proof block (same recipe/texture as 1.21.1) |
 | `withertools:witherproof_glass` | Transparent glass variant (**new** in this port) |
 
+## Crafting recipes
+
+Witherproof Block:
+
+![Witherproof block recipe](https://raw.githubusercontent.com/VashaTS/wither-tools/master/docs/recipes/composites-v2/witherproof_block.png)
+
+Obsidian Ball:
+
+![Obsidian ball recipe](https://raw.githubusercontent.com/VashaTS/wither-tools/master/docs/recipes/composites-v2/obsidian_ball.png)
+
+Witherproof Glass (26.1+): surround 1 Witherproof Block with 8 Glass to get 8 Witherproof Glass.
+
+![Witherproof Glass recipe](https://raw.githubusercontent.com/VashaTS/wither-tools/master/docs/recipes/composites-v2/witherproof_glass.png)
+
 ## Wither-proofing
 
 1. Both blocks are in `#minecraft:wither_immune` (covers Wither skulls and the Wither’s block-breaking).
