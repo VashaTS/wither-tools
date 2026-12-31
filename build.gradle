@@ -69,24 +69,52 @@ publishing {
 }
 
 def langDir = layout.projectDirectory.dir("src/main/resources/assets/withertools/lang")
+def translationFiles = ["zh_cn.json", "de_de.json", "fr_fr.json"]
 
 tasks.register("checkLangKeys") {
 	group = "verification"
-	description = "Fails if zh_cn.json and en_us.json do not have identical translation keys."
+	description = "Fails if zh_cn.json, de_de.json, or fr_fr.json do not have identical translation keys and placeholders as en_us.json."
 	def enFile = langDir.file("en_us.json")
-	def zhFile = langDir.file("zh_cn.json")
 	inputs.file(enFile)
-	inputs.file(zhFile)
+	translationFiles.each { name ->
+		inputs.file(langDir.file(name))
+	}
 	doLast {
 		def slurper = new groovy.json.JsonSlurper()
 		def en = slurper.parse(enFile.asFile) as Map
-		def zh = slurper.parse(zhFile.asFile) as Map
-		def missingInZh = (en.keySet() - zh.keySet()).sort()
-		def extraInZh = (zh.keySet() - en.keySet()).sort()
-		if (!missingInZh.isEmpty() || !extraInZh.isEmpty()) {
-			throw new GradleException("Language key mismatch between en_us.json and zh_cn.json.\nMissing in zh_cn: ${missingInZh}\nExtra in zh_cn: ${extraInZh}")
+		def placeholderPattern = ~/%(?:\d+\$)?[a-zA-Z%]/
+		def failures = []
+		translationFiles.each { name ->
+			def translationFile = langDir.file(name).asFile
+			if (!translationFile.exists()) {
+				failures << "Missing language file: ${name}"
+				return
+			}
+			def translated = slurper.parse(translationFile) as Map
+			def missing = (en.keySet() - translated.keySet()).sort()
+			def extra = (translated.keySet() - en.keySet()).sort()
+			if (!missing.isEmpty() || !extra.isEmpty()) {
+				failures << "Language key mismatch between en_us.json and ${name}.\nMissing in ${name}: ${missing}\nExtra in ${name}: ${extra}"
+			}
+			en.each { key, value ->
+				if (!translated.containsKey(key)) {
+					return
+				}
+				def translatedValue = translated[key]
+				if (translatedValue == null || translatedValue.toString().trim().isEmpty()) {
+					failures << "Empty translation for ${key} in ${name}"
+				}
+				def enPlaceholders = (value.toString() =~ placeholderPattern).collect { it }.sort()
+				def translatedPlaceholders = (translatedValue.toString() =~ placeholderPattern).collect { it }.sort()
+				if (enPlaceholders != translatedPlaceholders) {
+					failures << "Placeholder mismatch for ${key} in ${name}: en_us=${enPlaceholders} ${name}=${translatedPlaceholders}"
+				}
+			}
 		}
-		logger.lifecycle("Language keys match: ${en.size()} keys in en_us.json and zh_cn.json")
+		if (!failures.isEmpty()) {
+			throw new GradleException(failures.join("\n"))
+		}
+		logger.lifecycle("Language keys match: ${en.size()} keys in en_us.json, ${translationFiles.join(', ')}")
 	}
 }
 
