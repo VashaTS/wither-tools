@@ -1,0 +1,8 @@
+{
+  "item.withertools.obsidian_ball": "黑曜石球",
+  "block.withertools.witherproof_block": "防凋灵方块",
+  "block.withertools.witherproof_glass": "防凋灵玻璃",
+  "itemgroup.withertools.withertools_group": "凋灵工具",
+  "modmenu.nameTranslation.withertools": "凋灵工具",
+  "modmenu.descriptionTranslation.withertools": "添加可合成的防凋灵方块（以及玻璃），用于建造凋灵牢笼。这是将 1.21.1 模组移植到 Minecraft 26.4 的版本。"
+}
