@@ -1,0 +1,8 @@
+{
+  "item.withertools.obsidian_ball": "Boule d'obsidienne",
+  "block.withertools.witherproof_block": "Bloc résistant au Wither",
+  "block.withertools.witherproof_glass": "Verre résistant au Wither",
+  "itemgroup.withertools.withertools_group": "Outils Wither",
+  "modmenu.nameTranslation.withertools": "Outils Wither",
+  "modmenu.descriptionTranslation.withertools": "Ajoute des blocs fabricables résistants au Wither (et du verre) pour construire une prison à Wither. Portage du mod 1.21.1 vers Minecraft 26.4."
+}

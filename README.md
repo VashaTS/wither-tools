@@ -27,7 +27,7 @@ Requires **Java 25**.
 ./gradlew build
 ```
 
-The jar is written to `build/libs/withertools-1.0.1-26.4.jar`.
+The jar is written to `build/libs/withertools-1.0.2-26.4.jar`.
 
 ## Versions
 
